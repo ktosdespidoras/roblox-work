@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RobuxDrop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Outfit', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              primary: "#ffffff", 
+              secondary: "#18181b", // Zinc 900
+              surface: "#09090b", // Zinc 950
+              border: "#27272a", // Zinc 800
+            },
+            backgroundImage: {
+              'tech-grid': 'linear-gradient(to right, #1f1f22 1px, transparent 1px), linear-gradient(to bottom, #1f1f22 1px, transparent 1px)',
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        background-color: #000000;
+        color: #e4e4e7;
+        overflow-x: hidden; /* Prevent body scroll, handled by main container */
+      }
+      
+      /* Tech Background */
+      .bg-tech {
+        background-size: 40px 40px;
+        background-image: linear-gradient(to right, #18181b 1px, transparent 1px), linear-gradient(to bottom, #18181b 1px, transparent 1px);
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+
+      /* Wireframe Panel */
+      .panel {
+        background: #000000;
+        border: 1px solid #27272a;
+        position: relative;
+      }
+      
+      /* Corner Accents */
+      .corner-accents::before {
+        content: '';
+        position: absolute;
+        top: -1px; left: -1px;
+        width: 8px; height: 8px;
+        border-top: 2px solid white;
+        border-left: 2px solid white;
+        z-index: 10;
+      }
+      .corner-accents::after {
+        content: '';
+        position: absolute;
+        bottom: -1px; right: -1px;
+        width: 8px; height: 8px;
+        border-bottom: 2px solid white;
+        border-right: 2px solid white;
+        z-index: 10;
+      }
+
+      .input-tech {
+        background: #09090b;
+        border: 1px solid #27272a;
+        transition: all 0.2s;
+        font-family: 'JetBrains Mono', monospace;
+      }
+      
+      .input-tech:focus {
+        border-color: #ffffff;
+        background: #000000;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-track { background: #000000; }
+      ::-webkit-scrollbar-thumb { background: #27272a; }
+      ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@^2.87.1",
+    "vite": "https://esm.sh/vite@^7.2.7"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
